@@ -1,0 +1,20 @@
+package com.example.linkedinProject.connectionService.consumer;
+
+import com.example.linkedinProject.connectionService.service.PersonService;
+import com.example.linkedinProject.usersService.event.UserCreatedEvent;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Service;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class UserServiceConsumer {
+    private final PersonService personService;
+    @KafkaListener(topics = "user_created_topic")
+    public void handlePersonCreated(UserCreatedEvent userCreatedEvent) {
+        log.info("handlePersonCreated: {}",userCreatedEvent);
+        personService.createPerson(userCreatedEvent.getUserId(),userCreatedEvent.getName());
+    }
+}
